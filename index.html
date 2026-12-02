@@ -317,11 +317,12 @@
       .city .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
       .city .chip { font-size: .87rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 7px 15px; }
 
-      /* About — split value layout: photo column aligned to the top of
-         the copy column (level with the pill and heading), no offset
-         outline frame — the photo sits clean on the theme background
-         with just its own radius and shadow. */
-      .about-grid { display: grid; gap: 40px; align-items: start; }
+      /* About — split value layout: the photo column and the copy
+         column are equal height — they start on the same line and end
+         on the same line (see the min-width:960px rules below). No
+         offset outline frame — the photo sits clean on the theme
+         background with just its own radius and shadow. */
+      .about-grid { display: grid; gap: 40px; align-items: stretch; }
       @media (min-width: 960px) { .about-grid { grid-template-columns: 5fr 7fr; gap: 60px; } }
       .about-media { position: relative; margin: 0; }
       .about-media > img { border-radius: var(--r-lg); box-shadow: var(--shadow-heavy); width: 100%; height: auto; }
@@ -348,6 +349,17 @@
       }
       .about-media figcaption strong { display: block; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.3; margin-bottom: 5px; }
       @media (min-width: 1100px) { .about-media figcaption { right: -24px; } }
+      /* Equal-height columns on desktop: the photo fills the full
+         height of the text column — cropped with object-fit, never
+         distorted — so it never looks shorter than the copy. The copy
+         is a flex column whose CTA row rests on the same bottom line
+         as the photo, so both columns end together. */
+      @media (min-width: 960px) {
+        .about-media > img { height: 100%; object-fit: cover; }
+        .about-copy { display: flex; flex-direction: column; }
+        .about-copy .pill { align-self: flex-start; }
+        .about-copy .about-cta { margin-top: auto; padding-top: 24px; }
+      }
       .about-copy .pill { margin-bottom: 14px; }
       .about-copy h2 { font-size: clamp(1.8rem, 3.8vw, 2.55rem); line-height: 1.16; margin: 0 0 16px; font-weight: 800; }
       .about-copy h2 .r { color: var(--royal); }
