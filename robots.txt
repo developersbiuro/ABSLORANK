@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abslorank.malac.pp.ua/sitemap-malac.xml
+Sitemap: https://abslorank.malac.pp.ua/sitemap.xml
