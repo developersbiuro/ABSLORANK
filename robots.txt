@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://developersbiuro.github.io/ABSLORANK/sitemap.xml
