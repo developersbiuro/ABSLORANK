@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "abslorank.malac.pp.ua"
+        }
+      ],
+      "destination": "https://abslorank.top/:path*",
+      "permanent": true
+    }
+  ]
+}
